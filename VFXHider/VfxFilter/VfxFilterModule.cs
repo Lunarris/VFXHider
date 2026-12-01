@@ -30,7 +30,7 @@ public sealed unsafe class VfxFilterModule : IDisposable
     public const int SoundRecordCapacity = 200;
     private const float MutedSoundRadius = 1f;
 
-    public const string VerifiedGameVersion = "2026.11.03.0000.0000";
+    public const string VerifiedGameVersion = "2026.11.25.0000.0000";
 
     private delegate nint ActorVfxCreateDelegate(byte* path, GameObject* caster, GameObject* target, float a4, byte a5, ushort a6, byte a7);
 

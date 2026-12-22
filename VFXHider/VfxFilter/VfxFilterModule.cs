@@ -14,6 +14,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Group;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Graphics.Scene;
+using FFXIVClientStructs.FFXIV.Client.UI.Info;
 using InteropGenerator.Runtime;
 using Emote = Lumina.Excel.Sheets.Emote;
 using World = Lumina.Excel.Sheets.World;
@@ -1287,16 +1288,27 @@ public sealed unsafe class VfxFilterModule : IDisposable
         var entityId = obj->EntityId;
         var isLocal = obj == (GameObject*)Control.GetLocalPlayer();
 
-        var isParty = false;
-        var groupManager = GroupManager.Instance();
-        if (!isLocal && groupManager != null && entityId != 0 && entityId != 0xE0000000)
-            isParty = groupManager->MainGroup.IsEntityIdInParty(entityId);
-
         var isPlayer = obj->ObjectKind == ObjectKind.Pc;
+
+        var isParty = false;
+        if (!isLocal && entityId != 0 && entityId != 0xE0000000)
+        {
+            var groupManager = GroupManager.Instance();
+            isParty = (groupManager != null && groupManager->MainGroup.IsEntityIdInParty(entityId))
+                || (isPlayer && ((Character*)obj)->IsPartyMember)
+                || IsCrossRealmPartyMember(entityId);
+        }
+
         var isFriend = isPlayer && ((Character*)obj)->IsFriend;
         var emoteId = isPlayer ? ((Character*)obj)->EmoteController.EmoteId : (ushort)0;
 
         return new VfxActorInfo(obj->NameString, obj->ObjectKind, entityId, isLocal, isParty, isFriend, obj->ObjectIndex, emoteId, WorldOf(obj));
+    }
+
+    private static bool IsCrossRealmPartyMember(uint entityId)
+    {
+        var crossRealm = InfoProxyCrossRealm.Instance();
+        return crossRealm != null && crossRealm->IsInCrossRealmParty && InfoProxyCrossRealm.GetMemberByEntityId(entityId) != null;
     }
 
     private static VfxActorInfo ResolveMinionOwner(VfxActorInfo source)

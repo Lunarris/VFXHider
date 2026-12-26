@@ -4,13 +4,6 @@ using VFXHider.VfxFilter;
 
 namespace VFXHider;
 
-public enum ThemeScheme
-{
-    Midnight,
-    Slate,
-    Ember,
-}
-
 [Serializable]
 public class Configuration : IPluginConfiguration
 {

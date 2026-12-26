@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.0.3</Version>
+    <Version>0.1.0.4</Version>
     <Author>Lunarris</Author>
     <Name>VFX Hider</Name>
     <Punchline>Cut down visual noise from other players' VFX.</Punchline>
@@ -13,4 +13,7 @@
   <ItemGroup>
     <Content Include="images\VFXHider.png" Link="images\icon.png" CopyToOutputDirectory="Always" />
   </ItemGroup>
+
+  <Import Project="..\..\LunarTheme\LunarTheme.props" />
+
 </Project>

@@ -193,7 +193,8 @@ public sealed class Plugin : IDalamudPlugin
 
     private void DrawUi()
     {
-        Theme.Update(ConfigWindow.Preview ?? Configuration);
+        var themeConfig = ConfigWindow.Preview ?? Configuration;
+        Theme.Update(themeConfig.UseTheme, themeConfig.ThemeScheme);
         WindowSystem.Draw();
     }
 }
